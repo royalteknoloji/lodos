@@ -43,14 +43,16 @@ There is **one file per edition**. Write it to a USB stick and choose how you wa
 
 | | **Run from the USB stick (live)** | **Install on the disk** |
 |---|---|---|
-| How | Boot from the USB stick and pick **LODOS** in the menu | Boot from the USB stick, open **Settings → Install to disk**, follow the installer, restart and remove the stick |
+| How | Boot from the USB stick and pick **LODOS** (Turkish) or **LODOS (English)** in the menu | Pick **Install LODOS to disk (English)** or **LODOS'u diske kur** in the boot menu, or open *Settings → Install to disk* from the live desktop; restart and remove the stick |
 | Your disk and Windows | Untouched; nothing is written to the disk | LODOS gets its own space: next to Windows (*Install alongside*) or the whole disk (*Erase disk*) |
 | Your changes | Kept if you write the stick with Rufus' *persistent partition*; otherwise every start is fresh | Always kept |
 | Speed | Depends on the USB stick (use USB 3); *load into memory* mode (16 GB+ RAM) is faster and frees the stick | Full disk speed |
 | Large AI models | Limited by the persistent partition or memory | Downloaded to the disk |
 | Best for | Trying LODOS, using it on several computers, a portable AI PC in your pocket | Daily use on one computer |
 
-You can start with the USB stick and install later from the same stick.
+You can start with the USB stick and install later from the same stick. The small offline model on the stick is copied to the disk during installation, so the installed system also works without internet from the first start.
+
+**Boot menu:** *LODOS* (Turkish) · *LODOS (English)* · *LODOS'u diske kur* · *Install LODOS to disk (English)* · *Load into RAM [T]* · *Basic boot [F1]* (ignores saved changes) · *Safe graphics [G]* (if the screen stays black). In the first-start wizard pick your language; the keyboard layout switches with it, and the previous layout stays one `Super + Space` away.
 
 ## Hardware
 
@@ -96,27 +98,27 @@ You can start with the USB stick and install later from the same stick.
 
 | Edition | Processor | File on [Releases](https://github.com/royalteknoloji/lodos/releases/latest) | Size |
 |---|---|---|---|
-| **LODOS Standard** | Intel / AMD (x86-64) | `lodos-0.4.1-amd64.iso` — 4 parts (`.001`–`.004`) | 6.6 GB |
-| **LODOS NVIDIA** | Intel / AMD (x86-64) | `lodos-0.4.1-nvidia-amd64.iso` — 5 parts (`.001`–`.005`) | 9.0 GB |
-| **LODOS Spark** | NVIDIA Grace (ARM64) | `lodos-0.4.1-spark-arm64.tar.gz` | 48 MB |
+| **LODOS Standard** | Intel / AMD (x86-64) | `lodos-0.4.2-amd64.iso` — 4 parts (`.001`–`.004`) | 6.6 GB |
+| **LODOS NVIDIA** | Intel / AMD (x86-64) | `lodos-0.4.2-nvidia-amd64.iso` — 5 parts (`.001`–`.005`) | 9.0 GB |
+| **LODOS Spark** | NVIDIA Grace (ARM64) | `lodos-0.4.2-spark-arm64.tar.gz` | 48 MB |
 
-GitHub accepts at most 2 GB per file, so the images are split into parts. Both USB editions contain a small local model that answers offline on the first start.
+GitHub accepts at most 2 GB per file, so the images are split into parts. Both USB editions contain a small local model that answers offline on the first start, from the USB stick and after installing.
 
 - **Windows, one click:** on [the website](https://lodos.royalteknoloji.com/en/#indir) download the *one-click downloader* of your edition and run it. It downloads the parts, joins them and checks them. If the browser warns you, choose *Keep*.
 - **Linux / macOS:**
   ```sh
   curl -fsSL https://lodos.royalteknoloji.com/indir/lodos-indir.sh | sh -s standart   # or: nvidia
   ```
-- **By hand:** download every part of one edition into the same folder. Windows: open the `.001` file with 7-Zip → *Combine files*. Linux/macOS: `cat lodos-0.4.1-amd64.iso.00? > lodos-0.4.1-amd64.iso`. Then compare the result with `SHA256SUMS`.
-- **Spark:** on the device, in Terminal: `tar -xzf lodos-0.4.1-spark-arm64.tar.gz && cd lodos-0.4.1-spark-arm64 && sudo bash image/spark/lodos-spark-kur.sh`
+- **By hand:** download every part of one edition into the same folder. Windows: open the `.001` file with 7-Zip → *Combine files*. Linux/macOS: `cat lodos-0.4.2-amd64.iso.00? > lodos-0.4.2-amd64.iso`. Then compare the result with `SHA256SUMS`.
+- **Spark:** on the device, in Terminal: `tar -xzf lodos-0.4.2-spark-arm64.tar.gz && cd lodos-0.4.2-spark-arm64 && sudo bash image/spark/lodos-spark-kur.sh`
 
 ### 4. Write it to a USB stick and start
 
 1. Download [Rufus](https://rufus.ie) (the portable version is enough).
 2. Choose a USB stick of at least 16 GB (USB 3 recommended); **everything on it is erased**. Select the `.iso` file. To keep your changes when running from the stick, move the *persistent partition* slider to the right (4 GB or more).
 3. Restart the computer and press the boot menu key (usually F12; F8 or Esc on ASUS, F9 on HP), then choose the USB stick (UEFI).
-4. Pick **LODOS** in the menu. **Secure Boot can stay on.**
-5. To install: open **Settings → Install to disk**, choose language, time zone and keyboard, then *Install alongside* (keeps Windows) or *Erase disk*. Back up important files first.
+4. Pick **LODOS (English)** in the menu to try it, or **Install LODOS to disk (English)** to install right away. **Secure Boot can stay on.**
+5. Installing: in the installer choose language, time zone and keyboard, then *Install alongside* (keeps Windows) or *Erase disk*. Back up important files first. From the live desktop the installer is also under *Settings → Install to disk*.
 
 **NVIDIA edition with Secure Boot on:** the NVIDIA driver needs a one-time key approval. LODOS shows the steps and a short password; on the next start a blue *MOK management* screen appears: *Enroll MOK → Continue → Yes →* password *→ Reboot*. Until then the open driver is used.
 
