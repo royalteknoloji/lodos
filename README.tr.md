@@ -43,14 +43,16 @@ Her sürüm **tek dosyadır**. USB belleğe yazarsınız, sonra nasıl kullanaca
 
 | | **USB bellekten çalıştırma (canlı)** | **Diske kurma** |
 |---|---|---|
-| Nasıl | USB bellekten açıp menüde **LODOS**'u seçin | USB bellekten açın, **Ayarlar → Diske kur**'u açıp kurulumu tamamlayın, yeniden başlatıp belleği çıkarın |
+| Nasıl | USB bellekten açıp menüde **LODOS**'u seçin | Açılış menüsünde **LODOS'u diske kur**'u seçin ya da canlı masaüstünde *Ayarlar → Diske kur*'u açın; yeniden başlatıp belleği çıkarın |
 | Diskiniz ve Windows | Dokunulmaz; diske hiçbir şey yazılmaz | LODOS'a yer ayrılır: Windows'un yanına (*Yanına kur*) ya da diskin tamamına (*Diski sil*) |
 | Değişiklikleriniz | Belleği Rufus'ta *kalıcı bölümle* yazarsanız kalır; yoksa her açılış temiz başlar | Her zaman kalır |
 | Hız | USB belleğe bağlıdır (USB 3 kullanın); *belleğe yükle* kipi (16 GB+ RAM) daha hızlıdır ve USB'yi çıkarabilirsiniz | Diskin tam hızı |
 | Büyük yapay zekâ modelleri | Kalıcı bölüm ya da bellekle sınırlı | Diske indirilir |
 | Kimin için | LODOS'u denemek, birkaç bilgisayarda kullanmak, cepte taşınan yapay zekâ bilgisayarı | Tek bilgisayarda günlük kullanım |
 
-USB bellekle başlayıp daha sonra aynı bellekten diske kurabilirsiniz.
+USB bellekle başlayıp daha sonra aynı bellekten diske kurabilirsiniz. Bellekteki küçük internetsiz model kurulumda diske de kopyalanır; kurulu sistem de ilk açılıştan internetsiz çalışır.
+
+**Açılış menüsü:** *LODOS* (Türkçe) · *LODOS (English)* · *LODOS'u diske kur* · *Install LODOS to disk (English)* · *Belleğe yükle [T]* · *Temel açılış [F1]* (kayıtlı değişiklikleri yüklemez) · *Güvenli grafik [G]* (ekran gelmezse). İlk açılış sihirbazında dili seçin; klavye düzeni de o dile geçer, önceki düzen `Super + Boşluk` ile bir tuş uzakta kalır.
 
 ## Donanım
 
@@ -96,27 +98,27 @@ USB bellekle başlayıp daha sonra aynı bellekten diske kurabilirsiniz.
 
 | Sürüm | İşlemci | [Releases](https://github.com/royalteknoloji/lodos/releases/latest) bölümündeki dosya | Boyut |
 |---|---|---|---|
-| **LODOS Standart** | Intel / AMD (x86-64) | `lodos-0.4.1-amd64.iso` — 4 parça (`.001`–`.004`) | 6,6 GB |
-| **LODOS NVIDIA** | Intel / AMD (x86-64) | `lodos-0.4.1-nvidia-amd64.iso` — 5 parça (`.001`–`.005`) | 9,0 GB |
-| **LODOS Spark** | NVIDIA Grace (ARM64) | `lodos-0.4.1-spark-arm64.tar.gz` | 48 MB |
+| **LODOS Standart** | Intel / AMD (x86-64) | `lodos-0.4.2-amd64.iso` — 4 parça (`.001`–`.004`) | 6,6 GB |
+| **LODOS NVIDIA** | Intel / AMD (x86-64) | `lodos-0.4.2-nvidia-amd64.iso` — 5 parça (`.001`–`.005`) | 9,0 GB |
+| **LODOS Spark** | NVIDIA Grace (ARM64) | `lodos-0.4.2-spark-arm64.tar.gz` | 48 MB |
 
-GitHub tek dosyada en fazla 2 GB kabul ettiği için imajlar parçalıdır. İki USB sürümünün içinde de ilk açılışta internetsiz yanıt veren küçük bir yerel model vardır.
+GitHub tek dosyada en fazla 2 GB kabul ettiği için imajlar parçalıdır. İki USB sürümünün içinde de ilk açılışta internetsiz yanıt veren küçük bir yerel model vardır; hem USB bellekten hem diske kurduktan sonra çalışır.
 
 - **Windows'ta tek tıkla:** [sitede](https://lodos.royalteknoloji.com/#indir) sürümünüzün *tek tıkla indir* dosyasını indirip çalıştırın; parçaları indirir, birleştirir ve doğrular. Tarayıcı uyarırsa *Sakla*'yı seçin.
 - **Linux / macOS:**
   ```sh
   curl -fsSL https://lodos.royalteknoloji.com/indir/lodos-indir.sh | sh -s standart   # ya da: nvidia
   ```
-- **Elle:** bir sürümün bütün parçalarını aynı klasöre indirin. Windows: `.001` dosyasını 7-Zip ile açın → *Dosyaları birleştir*. Linux/macOS: `cat lodos-0.4.1-amd64.iso.00? > lodos-0.4.1-amd64.iso`. Sonucu `SHA256SUMS` ile karşılaştırın.
-- **Spark:** cihazda, Uçbirim'de: `tar -xzf lodos-0.4.1-spark-arm64.tar.gz && cd lodos-0.4.1-spark-arm64 && sudo bash image/spark/lodos-spark-kur.sh`
+- **Elle:** bir sürümün bütün parçalarını aynı klasöre indirin. Windows: `.001` dosyasını 7-Zip ile açın → *Dosyaları birleştir*. Linux/macOS: `cat lodos-0.4.2-amd64.iso.00? > lodos-0.4.2-amd64.iso`. Sonucu `SHA256SUMS` ile karşılaştırın.
+- **Spark:** cihazda, Uçbirim'de: `tar -xzf lodos-0.4.2-spark-arm64.tar.gz && cd lodos-0.4.2-spark-arm64 && sudo bash image/spark/lodos-spark-kur.sh`
 
 ### 4. USB belleğe yazın ve açın
 
 1. [Rufus](https://rufus.ie)'u indirin (taşınabilir sürüm yeterli).
 2. En az 16 GB'lık bir USB bellek seçin (USB 3 önerilir); **içindeki her şey silinir**. `.iso` dosyasını seçin. USB'den kullanırken değişikliklerinizin kalması için *kalıcı bölüm* kaydırıcısını sağa çekin (4 GB ve üzeri).
 3. Bilgisayarı yeniden başlatıp açılış menüsü tuşuna basın (çoğunlukla F12; ASUS'ta F8 ya da Esc, HP'de F9) ve USB belleği (UEFI) seçin.
-4. Menüde **LODOS**'u seçin. **Güvenli Önyükleme açık kalabilir.**
-5. Kurmak için: **Ayarlar → Diske kur**'u açın; dil, saat dilimi ve klavyeyi seçin, sonra *Yanına kur* (Windows kalır) ya da *Diski sil*. Önce önemli dosyalarınızı yedekleyin.
+4. Denemek için menüde **LODOS**'u, hemen kurmak için **LODOS'u diske kur**'u seçin. **Güvenli Önyükleme açık kalabilir.**
+5. Kurulum: kurulum programında dil, saat dilimi ve klavyeyi seçin, sonra *Yanına kur* (Windows kalır) ya da *Diski sil*. Önce önemli dosyalarınızı yedekleyin. Canlı masaüstünden de *Ayarlar → Diske kur* ile açılır.
 
 **Güvenli Önyükleme açıkken NVIDIA sürümü:** NVIDIA sürücüsü bir kerelik anahtar onayı ister. LODOS adımları ve kısa bir parolayı ekranda gösterir; sonraki açılışta mavi *MOK yönetimi* ekranı çıkar: *Enroll MOK → Continue → Yes →* parola *→ Reboot*. O zamana kadar açık sürücü kullanılır.
 
