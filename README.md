@@ -98,9 +98,9 @@ You can start with the USB stick and install later from the same stick. The smal
 
 | Edition | Processor | File on [Releases](https://github.com/royalteknoloji/lodos/releases/latest) | Size |
 |---|---|---|---|
-| **LODOS Standard** | Intel / AMD (x86-64) | `lodos-0.4.4-amd64.iso` — 4 parts (`.001`–`.004`) | 6.6 GB |
-| **LODOS NVIDIA** | Intel / AMD (x86-64) | `lodos-0.4.4-nvidia-amd64.iso` — 5 parts (`.001`–`.005`) | 9.0 GB |
-| **LODOS Spark** | NVIDIA Grace (ARM64) | `lodos-0.4.4-spark-arm64.tar.gz` | 48 MB |
+| **LODOS Standard** | Intel / AMD (x86-64) | `lodos-0.4.3-amd64.iso` — 4 parts (`.001`–`.004`) | 6.6 GB |
+| **LODOS NVIDIA** | Intel / AMD (x86-64) | `lodos-0.4.3-nvidia-amd64.iso` — 5 parts (`.001`–`.005`) | 9.0 GB |
+| **LODOS Spark** | NVIDIA Grace (ARM64) | `lodos-0.4.3-spark-arm64.tar.gz` | 48 MB |
 
 GitHub accepts at most 2 GB per file, so the images are split into parts. Both USB editions contain a small local model that answers offline on the first start, from the USB stick and after installing.
 
@@ -109,8 +109,8 @@ GitHub accepts at most 2 GB per file, so the images are split into parts. Both U
   ```sh
   curl -fsSL https://lodos.royalteknoloji.com/indir/lodos-indir.sh | sh -s standart   # or: nvidia
   ```
-- **By hand:** download every part of one edition into the same folder. Windows: open the `.001` file with 7-Zip → *Combine files*. Linux/macOS: `cat lodos-0.4.4-amd64.iso.00? > lodos-0.4.4-amd64.iso`. Then compare the result with `SHA256SUMS`.
-- **Spark:** on the device, in Terminal: `tar -xzf lodos-0.4.4-spark-arm64.tar.gz && cd lodos-0.4.4-spark-arm64 && sudo bash image/spark/lodos-spark-kur.sh`
+- **By hand:** download every part of one edition into the same folder. Windows: open the `.001` file with 7-Zip → *Combine files*. Linux/macOS: `cat lodos-0.4.3-amd64.iso.00? > lodos-0.4.3-amd64.iso`. Then compare the result with `SHA256SUMS`.
+- **Spark:** on the device, in Terminal: `tar -xzf lodos-0.4.3-spark-arm64.tar.gz && cd lodos-0.4.3-spark-arm64 && sudo bash image/spark/lodos-spark-kur.sh`
 
 ### 4. Write it to a USB stick and start
 
