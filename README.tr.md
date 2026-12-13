@@ -98,9 +98,9 @@ USB bellekle başlayıp daha sonra aynı bellekten diske kurabilirsiniz. Bellekt
 
 | Sürüm | İşlemci | [Releases](https://github.com/royalteknoloji/lodos/releases/latest) bölümündeki dosya | Boyut |
 |---|---|---|---|
-| **LODOS Standart** | Intel / AMD (x86-64) | `lodos-0.4.2-amd64.iso` — 4 parça (`.001`–`.004`) | 6,6 GB |
-| **LODOS NVIDIA** | Intel / AMD (x86-64) | `lodos-0.4.2-nvidia-amd64.iso` — 5 parça (`.001`–`.005`) | 9,0 GB |
-| **LODOS Spark** | NVIDIA Grace (ARM64) | `lodos-0.4.2-spark-arm64.tar.gz` | 48 MB |
+| **LODOS Standart** | Intel / AMD (x86-64) | `lodos-0.4.3-amd64.iso` — 4 parça (`.001`–`.004`) | 6,6 GB |
+| **LODOS NVIDIA** | Intel / AMD (x86-64) | `lodos-0.4.3-nvidia-amd64.iso` — 5 parça (`.001`–`.005`) | 9,0 GB |
+| **LODOS Spark** | NVIDIA Grace (ARM64) | `lodos-0.4.3-spark-arm64.tar.gz` | 48 MB |
 
 GitHub tek dosyada en fazla 2 GB kabul ettiği için imajlar parçalıdır. İki USB sürümünün içinde de ilk açılışta internetsiz yanıt veren küçük bir yerel model vardır; hem USB bellekten hem diske kurduktan sonra çalışır.
 
@@ -109,8 +109,8 @@ GitHub tek dosyada en fazla 2 GB kabul ettiği için imajlar parçalıdır. İki
   ```sh
   curl -fsSL https://lodos.royalteknoloji.com/indir/lodos-indir.sh | sh -s standart   # ya da: nvidia
   ```
-- **Elle:** bir sürümün bütün parçalarını aynı klasöre indirin. Windows: `.001` dosyasını 7-Zip ile açın → *Dosyaları birleştir*. Linux/macOS: `cat lodos-0.4.2-amd64.iso.00? > lodos-0.4.2-amd64.iso`. Sonucu `SHA256SUMS` ile karşılaştırın.
-- **Spark:** cihazda, Uçbirim'de: `tar -xzf lodos-0.4.2-spark-arm64.tar.gz && cd lodos-0.4.2-spark-arm64 && sudo bash image/spark/lodos-spark-kur.sh`
+- **Elle:** bir sürümün bütün parçalarını aynı klasöre indirin. Windows: `.001` dosyasını 7-Zip ile açın → *Dosyaları birleştir*. Linux/macOS: `cat lodos-0.4.3-amd64.iso.00? > lodos-0.4.3-amd64.iso`. Sonucu `SHA256SUMS` ile karşılaştırın.
+- **Spark:** cihazda, Uçbirim'de: `tar -xzf lodos-0.4.3-spark-arm64.tar.gz && cd lodos-0.4.3-spark-arm64 && sudo bash image/spark/lodos-spark-kur.sh`
 
 ### 4. USB belleğe yazın ve açın
 
